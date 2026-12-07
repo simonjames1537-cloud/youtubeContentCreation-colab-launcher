@@ -1,11 +1,14 @@
 # Public Colab launcher
 
-This repository contains only the launcher notebook and setup instructions. The
-animation pipeline remains in the private
+This repository contains only launcher notebooks and setup instructions. The
+implementation remains in the private
 [`tomtudu333/youtubeContentCreation`](https://github.com/tomtudu333/youtubeContentCreation)
 repository and is fetched at runtime.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/simonjames1537-cloud/youtubeContentCreation-colab-launcher/blob/main/pipeline_colab.ipynb)
+| Prototype | Colab |
+|---|---|
+| Option A — keyframes + interpolation | [Open in Colab](https://colab.research.google.com/github/simonjames1537-cloud/youtubeContentCreation-colab-launcher/blob/main/pipeline_colab.ipynb) |
+| Option B — AnimateDiff + Canny ControlNet | [Open in Colab](https://colab.research.google.com/github/simonjames1537-cloud/youtubeContentCreation-colab-launcher/blob/main/option_b_animatediff_controlnet.ipynb) |
 
 ## Setup
 
@@ -14,9 +17,12 @@ repository and is fetched at runtime.
    permission.
 2. In Colab's Secrets panel, add it as `GITHUB_READ_TOKEN` and enable notebook
    access to that secret.
-3. Open the notebook using the button above, connect to a runtime, and run the
+3. Open the desired notebook using the button above, connect to a runtime, and run the
    cells.
 
-The token is not included in this repository or notebook. The launcher fetches
-only `tools/animation2d_colab/` from the private repository; it does not clone
-the repository or publish its source files.
+Option B requires a CUDA GPU runtime (T4 recommended); its notebook stops with
+setup guidance if CUDA is unavailable. Option A's CPU smoke path remains separate.
+
+The token is not included in this repository or notebooks. Option A fetches only
+`tools/animation2d_colab/`; Option B fetches its dedicated runner. Neither launcher
+clones or publishes the private source repository.
